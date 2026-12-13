@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>پلنر روزانه | Daily Planner</title>
+<meta name="claude:search" content="A bilingual (Persian and English) planner that turns life into a game. Daily page has quests, checklist, hourly schedule, timed self-check questions and an evening review; other tabs hold habits, a vision and anti-vision map, a one-day reset questionnaire and goals with progress bars. Inspired by identity-change and goal-setting frameworks.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0ea;--card:#fff;--text:#1d1d1f;--hint:#8a8f98;--btn:#d9663f;--btntext:#fff;--ok:#3aa76d;--line:color-mix(in srgb,var(--hint) 25%,transparent);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17212b;--card:#232e3c;--text:#f5f5f5;--hint:#8696a8;--btn:#e8794f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17212b;--card:#232e3c;--text:#f5f5f5;--hint:#8696a8;--btn:#e8794f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Vazirmatn',-apple-system,system-ui,sans-serif;padding:12px 12px 92px;max-width:560px;margin-inline:auto}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
+.ct{font-size:12px;font-weight:800;color:var(--btn);margin:0 0 6px;letter-spacing:.4px}
+.top{display:flex;align-items:center;gap:8px}
+.top .m{flex:1;text-align:center}
+.top h1{font-size:20px;margin:0;font-weight:800}
+.sub,.st,.tm{font-size:12px;color:var(--hint)}
+.arr{width:34px;height:34px;border-radius:50%;background:var(--bg);font-size:20px;line-height:1}
+.mini{background:var(--bg);border-radius:12px;padding:5px 12px;font-size:12px;margin-top:6px}
+.bar{height:8px;background:var(--bg);border-radius:6px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:6px;transition:width .25s}
+.idn{font-size:13px;color:var(--btn);text-align:center;margin-top:10px;font-weight:600}
+.strip{display:flex;gap:6px;margin-bottom:12px}
+.dy{flex:1;text-align:center;padding:8px 0 6px;border-radius:14px;background:var(--card);font-size:11px;color:var(--hint)}
+.dy b{display:block;font-size:16px;color:var(--text);margin-top:2px}
+.dy i{display:block;width:5px;height:5px;border-radius:50%;margin:4px auto 0;background:transparent}
+.dy i.h{background:var(--ok)}
+.dy.on{background:var(--btn);color:var(--btntext)}
+.dy.on b{color:var(--btntext)}
+.dy.on i.h{background:var(--btntext)}
+.dy.td b{text-decoration:underline}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.chk{width:24px;height:24px;border-radius:50%;border:2px solid var(--hint);flex:none;color:#fff;font-size:13px;line-height:1}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+input[type=text],textarea{font:inherit;color:var(--text);outline:none;border:0}
+.row input[type=text]{flex:1;min-width:0;background:none;font-size:15px;padding:3px 0}
+.row input.dn{text-decoration:line-through;color:var(--hint)}
+::placeholder{color:var(--hint);opacity:.7}
+.hr{width:46px;flex:none;font-size:12px;color:var(--hint)}
+.del{color:var(--hint);font-size:18px;padding:0 4px}
+.tx{flex:1;font-size:15px;word-break:break-word}
+.tx.dn{text-decoration:line-through;color:var(--hint)}
+.add{display:flex;gap:8px;margin-top:8px}
+.add input{flex:1;min-width:0;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
+.add button{background:var(--btn);color:var(--btntext);border-radius:12px;padding:0 16px;font-size:20px}
+.ip{width:100%;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
+.water{display:flex;gap:6px;flex-wrap:wrap}
+.cup{width:28px;height:36px;border-radius:5px 5px 11px 11px;border:2px solid var(--btn)}
+.cup.on{background:var(--btn)}
+.mood{display:flex;justify-content:space-between}
+.mood button{font-size:27px;opacity:.35;border-radius:12px;padding:4px 9px}
+.mood button.on{opacity:1;background:var(--bg)}
+textarea{width:100%;min-height:70px;background:var(--bg);border-radius:12px;padding:10px;resize:vertical;line-height:1.7;font-size:15px}
+.hg{display:grid;grid-template-columns:1fr repeat(7,28px);gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hg:last-child{border:0}
+.hg.hd{font-size:11px;color:var(--hint);text-align:center;border:0;padding-bottom:2px}
+.cell{width:28px;height:28px;border-radius:9px;background:var(--bg)}
+.cell.on{background:var(--ok);color:#fff}
+.hn{font-size:14px}
+.g .p{display:flex;align-items:center;gap:8px}
+.g .p b,.pb{font-size:13px;color:var(--btn)}
+input[type=range]{width:100%;accent-color:var(--btn);margin:8px 0 0}
+.empty{text-align:center;color:var(--hint);font-size:14px;padding:18px 0}
+.q{font-size:14px;line-height:1.8;margin:12px 0 6px}
+.hint{font-size:12px;color:var(--hint);line-height:1.9;margin:2px 0 8px}
+.iq{font-size:15px;line-height:1.9;font-weight:600;margin:2px 0 8px}
+.sg{font-size:12px;font-weight:800;color:var(--btn);margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+details>summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;padding:6px 0;font-size:11px;color:var(--hint);font-weight:600}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--btn)}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<nav id="nav"></nav>
+<script>
+var L={
+fa:{day:'روز',habits:'عادت‌ها',game:'بازی',reset:'ریست',goals:'اهداف',today:'امروز',pri:'🎯 سه اولویت امروز',chk:'✅ چک‌لیست',sch:'🕐 برنامه ساعتی',wat:'💧 آب',moo:'🙂 حال امروز',note:'📝 یادداشت',p:'اولویت',addT:'کار جدید...',addG:'هدف جدید...',addH:'عادت جدید...',done:'انجام شد',streak:'روز پیاپی',eT:'هنوز کاری نیست',eG:'یه هدف بلندمدت بنویس ✨',eH:'یه عادت بساز و هر روز تیکش بزن 🔥',lang:'EN',wk:'این هفته',
+quests:'⚔️ کوئست‌های امروز',qEmpty:'کوئست‌های روزانه‌ت رو تو تب «بازی» تعریف کن',iq:'⏰ سؤال لحظه‌ای',ans:'جواب کوتاه...',nxt:'بعدی:',ev:'🌙 مرور شب (حلقه‌ی بازخورد)',ev0:'💡 بینش امروز',ev1:'🌱 چه کاری مثل آدمی که دارم می‌شم انجام دادم؟',ev2:'🔧 فردا چه چیزی رو اصلاح می‌کنم؟',iam:'من آدمی هستم که',
+gTitle:'🎮 زندگیت رو تبدیل به بازی کن',gHint:'این بخش‌ها دنیای کوچیک خودته: چشم‌انداز یعنی چطور برنده می‌شی، ضدچشم‌انداز یعنی چی در خطره، ماموریت اولویت اصلیته، باس‌فایت پروژه‌ی این ماهه، کوئست‌ها کارهای روزانه‌ان و قوانین چیزهایی که فدا نمی‌کنی.',quest:'کوئست',prog:'پیشرفت',
+wr:'🔁 مرور هفتگی',wrH:'حلقه‌ی بازخورد: حس کن کجایی، با هدف مقایسه کن، اصلاح کن و دوباره حرکت کن.',wr0:'الان نسبت به ماموریت کجام؟',wr1:'چی جواب نداد و چی یاد گرفتم؟',wr2:'هفته‌ی بعد دقیقاً چی رو تغییر می‌دم؟',
+rsT:'🌅 ریست یک‌روزه',rsH:'یه روز کامل برای رسیدن به اینکه واقعاً چی می‌خوای. جواب‌ها رو خودت بنویس، نه هوش مصنوعی. اگه فوری جواب نداشتی، بعداً برگرد. بخش‌هایی که به تب «بازی» وصلن همون‌جا ذخیره می‌شن.',
+p1:'☀️ صبح · حفاری روانی',p2:'🌤 طول روز · شکستن حالت خودکار',p3:'🌙 شب · ترکیب بینش‌ها',
+gPain:'درد زندگی فعلی',gAnti:'ضدچشم‌انداز',gVis:'چشم‌انداز',gDay:'سه سؤال برای فکر کردن طول روز',gSyn:'ترکیب و هدف‌گذاری',
+p2h:'شش سؤال لحظه‌ای (۱۱:۰۰، ۱۳:۳۰، ۱۵:۱۵، ۱۷:۰۰، ۱۹:۳۰، ۲۱:۰۰) تو تب «روز» نشون داده می‌شن. برای اینکه یادت بمونه تو گوشی هم یادآور بذار.',answered:'پاسخ داده شده'},
+en:{day:'Day',habits:'Habits',game:'Game',reset:'Reset',goals:'Goals',today:'Today',pri:'🎯 Top 3 priorities',chk:'✅ Checklist',sch:'🕐 Schedule',wat:'💧 Water',moo:'🙂 Mood',note:'📝 Notes',p:'Priority',addT:'New task...',addG:'New goal...',addH:'New habit...',done:'done',streak:'day streak',eT:'No tasks yet',eG:'Write a long-term goal ✨',eH:'Create a habit and tick it daily 🔥',lang:'فا',wk:'This week',
+quests:'⚔️ Today’s quests',qEmpty:'Define your daily quests in the Game tab',iq:'⏰ Pattern interrupt',ans:'Short answer...',nxt:'Next:',ev:'🌙 Evening review (feedback loop)',ev0:'💡 Today’s insight',ev1:'🌱 What did I do today as the person I’m becoming?',ev2:'🔧 What will I adjust tomorrow?',iam:'I am the type of person who',
+gTitle:'🎮 Turn your life into a game',gHint:'These sections are your own little world: vision is how you win, anti-vision is what’s at stake, the mission is your one priority, the boss fight is this month’s project, quests are the daily moves and rules are what you won’t sacrifice.',quest:'Quest',prog:'Progress',
+wr:'🔁 Weekly review',wrH:'The feedback loop: sense where you are, compare it to the goal, adjust, act again.',wr0:'Where am I now relative to the mission?',wr1:'What didn’t work and what did I learn?',wr2:'What exactly will I change next week?',
+rsT:'🌅 One-day reset',rsH:'A full day to find out what you truly want. Write the answers yourself, not with AI. If you can’t answer right away, come back later. Items linked to the Game tab are saved there.',
+p1:'☀️ Morning · Psychological excavation',p2:'🌤 All day · Break autopilot',p3:'🌙 Evening · Synthesize insights',
+gPain:'The pain of your current life',gAnti:'Anti-vision',gVis:'Vision',gDay:'Three questions to carry through the day',gSyn:'Synthesis & goals',
+p2h:'Six timed questions (11:00, 13:30, 15:15, 17:00, 19:30, 21:00) show up in the Day tab. Set phone reminders too so you don’t forget.',answered:'answered'}};
+var G=[
+{p:'game.anti',ic:'☠️',fa:'ضدچشم‌انداز · چی در خطره',en:'Anti-vision · what’s at stake',qfa:'یک جمله: چیزی که اجازه نمی‌دم زندگیم بشه',qen:'One sentence: what I refuse to let my life become'},
+{p:'game.vision',ic:'🏆',fa:'چشم‌انداز · چطور برنده می‌شم',en:'Vision · how I win',qfa:'یک جمله: چیزی که دارم به سمتش می‌سازم (می‌دونم تغییر می‌کنه)',qen:'One sentence: what I’m building toward (it will evolve)'},
+{p:'game.identity',ic:'🪞',fa:'هویت',en:'Identity',qfa:'ادامه‌ی جمله: «من آدمی هستم که...»',qen:'Finish the sentence: “I am the type of person who...”'},
+{p:'game.year',pr:'game.yp',ic:'🎯',fa:'ماموریت · هدف یک‌ساله',en:'Mission · 1-year goal',qfa:'چی باید تا یک سال دیگه درست باشه تا بفهمم الگوی قدیمی رو شکستم؟ یک چیز مشخص',qen:'What must be true in one year to know I’ve broken the old pattern? One concrete thing'},
+{p:'game.month',pr:'game.mp',ic:'👹',fa:'باس‌فایت · پروژه‌ی یک‌ماهه',en:'Boss fight · 1-month project',qfa:'چی باید یاد بگیرم یا بسازم که هدف یک‌ساله ممکن بمونه؟',qen:'What must I learn or build so the one-year goal stays possible?'},
+{lv:1,ic:'⚔️',fa:'کوئست‌ها · اهرم‌های روزانه',en:'Quests · daily levers',qfa:'۲ تا ۳ کار اصلی که هر روز پروژه رو جلو می‌برن (تو تب «روز» نشون داده می‌شن)',qen:'2–3 needle-moving actions that move the project forward each day (shown in the Day tab)'},
+{p:'game.rules',ic:'📜',fa:'قوانین · محدودیت‌ها',en:'Rules · constraints',qfa:'چی رو حاضر نیستم برای رسیدن به چشم‌اندازم فدا کنم؟',qen:'What am I not willing to sacrifice to achieve my vision?'}];
+var IQ=[
+[660,'الان با کاری که دارم می‌کنم از چی فرار می‌کنم؟','What am I avoiding right now by doing what I’m doing?'],
+[810,'اگه کسی دو ساعت گذشته‌ام رو فیلم گرفته بود، نتیجه می‌گرفت از زندگی چی می‌خوام؟','If someone filmed the last two hours, what would they conclude I want from my life?'],
+[915,'دارم به سمت زندگی‌ای می‌رم که ازش بدم میاد یا زندگی‌ای که می‌خوام؟','Am I moving toward the life I hate or the life I want?'],
+[1020,'مهم‌ترین چیزی که وانمود می‌کنم مهم نیست چیه؟','What’s the most important thing I’m pretending isn’t important?'],
+[1170,'امروز چه کاری رو برای محافظت از هویتم کردم، نه از روی میل واقعی؟','What did I do today out of identity protection rather than genuine desire?'],
+[1260,'امروز کی بیشتر از همه زنده بودم؟ کی بیشتر از همه مرده؟','When did I feel most alive today? When most dead?']];
+var Q=[
+['m1','pain','چه نارضایتی کمرنگ و همیشگی‌ای رو یاد گرفتی تحمل کنی؟ (نه رنج عمیق؛ چیزی که تحملش می‌کنی)','What dull, persistent dissatisfaction have you learned to live with? (Not deep suffering, just what you tolerate)'],
+['m2','pain','سه چیزی که سال گذشته بیشتر از همه ازش شکایت کردی ولی تغییرش ندادی','The three things you complained about most this past year but never changed'],
+['m3','pain','برای هر کدوم: کسی که رفتارت (نه حرفت) رو ببینه فکر می‌کنه واقعاً چی می‌خوای؟','For each: what would someone watching your behavior (not your words) conclude you actually want?'],
+['m4','pain','چه حقیقتی از زندگی فعلیت گفتنش به کسی که بهش احترام می‌ذاری غیرقابل‌تحمله؟','What truth about your current life would be unbearable to admit to someone you deeply respect?'],
+['m5','anti','اگه ۵ سال هیچی تغییر نکنه، یه سه‌شنبه‌ی معمولی رو توصیف کن: کجا بیدار می‌شی؟ بدنت چه حسی داره؟ اولین فکرت چیه؟ کی دورته؟ از ۹ تا ۶ چه می‌کنی؟ ساعت ۱۰ شب چه حسی داری؟','If nothing changes for 5 years, describe an average Tuesday: where do you wake up, how does your body feel, what’s your first thought, who’s around, what do you do 9am–6pm, how do you feel at 10pm?'],
+['m6','anti','همین رو برای ۱۰ سال دیگه: چی رو از دست دادی؟ کدوم فرصت‌ها بسته شد؟ کی ازت ناامید شد؟ وقتی تو اتاق نیستی مردم درباره‌ت چی می‌گن؟','Now for ten years: what have you missed? What opportunities closed? Who gave up on you? What do people say when you’re not in the room?'],
+['m7','anti','آخر عمرته و نسخه‌ی امن رو زندگی کردی، الگو رو نشکستی. هزینه‌ش چی بود؟ چی رو هیچ‌وقت به خودت اجازه ندادی حس کنی، امتحان کنی یا بشی؟','You’re at the end of life. You lived the safe version and never broke the pattern. What was the cost? What did you never let yourself feel, try or become?'],
+['m8','anti','کی تو زندگیت همین الان داره همون آینده‌ای رو زندگی می‌کنه که توصیف کردی؟ از شبیه اون شدن چه حسی داری؟','Who in your life is already living the future you just described? What do you feel when you think about becoming them?'],
+['m9','anti','برای تغییر واقعی باید کدوم هویت رو کنار بذاری؟ («من آدمی‌ام که...») از نظر اجتماعی چی ازت می‌گیره؟','What identity would you have to give up to actually change? (“I am the type of person who...”) What would it cost you socially?'],
+['m10','anti','شرم‌آورترین دلیلی که تغییر نکردی چیه؟ همونی که تو رو ضعیف، ترسو یا تنبل نشون می‌ده، نه منطقی','What’s the most embarrassing reason you haven’t changed? The one that makes you sound weak, scared or lazy rather than reasonable?'],
+['m11','anti','اگه رفتار فعلیت نوعی محافظت از خودته، دقیقاً داری از چی محافظت می‌کنی؟ و این محافظت چی ازت می‌گیره؟','If your current behavior is self-protection, what exactly are you protecting? And what is it costing you?'],
+['m12','vis','فعلاً واقع‌گرایی رو فراموش کن. اگه با یه بشکن ۳ سال دیگه زندگی دیگه‌ای داشتی، واقعاً چی می‌خواستی؟ یه سه‌شنبه‌ی معمولیش چه شکلیه؟ (با همون جزئیات)','Forget practicality. If you could snap your fingers and live a different life in three years, what do you actually want? What does an average Tuesday look like? (same detail)'],
+['m13','vis','چی باید درباره‌ی خودت باور کنی تا اون زندگی طبیعی بشه نه اجباری؟ ادامه‌ی جمله: «من آدمی هستم که...»','What would you have to believe about yourself for that life to feel natural, not forced? Finish: “I am the type of person who...”','game.identity'],
+['m14','vis','اگه همین الان اون آدم بودی، این هفته چه یک کاری انجام می‌دادی؟','What is one thing you would do this week if you were already that person?'],
+['x1','day','اگه دیگه لازم نبود بقیه تو رو با هویت فعلیت ببینن، چی تغییر می‌کرد؟','What would change if I stopped needing people to see me as that identity?'],
+['x2','day','کجای زندگیم دارم سرزندگی رو با امنیت معاوضه می‌کنم؟','Where in my life am I trading aliveness for safety?'],
+['x3','day','کوچک‌ترین نسخه‌ی آدمی که می‌خوام بشم، که فردا می‌تونم باشم، چه شکلیه؟','What’s the smallest version of the person I want to become that I could be tomorrow?'],
+['e1','syn','بعد از امروز، چی بیشتر از همه درست به نظر می‌رسه که چرا گیر کردی؟','After today, what feels most true about why you’ve been stuck?'],
+['e2','syn','دشمن واقعی چیه؟ واضح اسمش رو بنویس. نه شرایط، نه آدم‌های دیگه؛ الگو یا باور درونی‌ای که همه‌چیز رو اداره می‌کنه','What is the actual enemy? Name it clearly. Not circumstances or other people: the internal pattern or belief running the show'],
+['e3','syn','یک جمله: چیزی که اجازه نمی‌دم زندگیم بشه (طوری بنویس که حست کنی)','One sentence: what you refuse to let your life become (make it hit you)','game.anti'],
+['e4','syn','یک جمله: چیزی که دارم به سمتش می‌سازم (می‌دونی که تغییر می‌کنه)','One sentence: what you’re building toward (knowing it will evolve)','game.vision'],
+['e5','syn','لنز یک‌ساله: چی باید تا یک سال دیگه درست باشه تا بفهمم الگوی قدیمی رو شکستم؟ یک چیز مشخص','One-year lens: what must be true in one year to know you’ve broken the old pattern? One concrete thing','game.year'],
+['e6','syn','لنز یک‌ماهه: چی باید تا یک ماه دیگه درست باشه تا لنز یک‌ساله ممکن بمونه؟','One-month lens: what must be true in one month for the one-year lens to stay possible?','game.month'],
+['e7','syn','لنز روزانه: ۲ یا ۳ کاری که فردا زمان‌بندیشون می‌کنم و کسی که دارم می‌شم ساده انجامشون می‌ده','Daily lens: 2–3 actions you can timeblock tomorrow that the person you’re becoming would simply do','levers']];
+var S={lang:'fa',tab:'day',sel:key(),days:{},goals:[],habits:[],game:{anti:'',vision:'',identity:'',year:'',yp:0,month:'',mp:0,levers:['','',''],rules:''},rs:{}};
+function key(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function pd(k){return new Date(k+'T12:00:00')}
+function sh(k,n){var d=pd(k);d.setDate(d.getDate()+n);return key(d)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nf(x){x=String(x);return S.lang==='fa'?x.replace(/\d/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'[c]}):x}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function blk(){return{pri:['','',''],pd:[0,0,0],sc:{},tasks:[],water:0,mood:'',note:'',qd:[0,0,0],ia:{},ev:['','','']}}
+function D(k){var d=S.days[k]||(S.days[k]={}),b=blk();for(var x in b)if(d[x]==null)d[x]=b[x];return d}
+function R(k){return Object.assign(blk(),S.days[k]||{})}
+function getP(p){var o=S,a=p.split('.');for(var i=0;i<a.length;i++){if(o==null)return '';o=o[a[i]]}return o==null?'':o}
+function setP(p,v){var o=S,a=p.split('.');for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+function save(){try{localStorage.setItem('planner-v2',JSON.stringify(S))}catch(e){}}
+function load(){try{var r=localStorage.getItem('planner-v2');if(r){var o=JSON.parse(r);if(o&&o.days){S=Object.assign(S,o);S.sel=key()}}}catch(e){}}
+function theme(){try{var p=new URLSearchParams(location.hash.slice(1)).get('tgWebAppThemeParams');if(!p)return;var t=JSON.parse(p),r=document.documentElement.style;
+var m={bg_color:'--bg',secondary_bg_color:'--card',text_color:'--text',hint_color:'--hint',button_color:'--btn',button_text_color:'--btntext'};
+for(var k in m)if(t[k])r.setProperty(m[k],t[k])}catch(e){}}
+function loc(){return S.lang==='fa'?'fa-IR-u-ca-persian':'en-US'}
+function wk(){var d=pd(S.sel),o=S.lang==='fa'?(d.getDay()+1)%7:(d.getDay()+6)%7,s=sh(S.sel,-o),a=[];for(var i=0;i<7;i++)a.push(sh(s,i));return a}
+function has(k){if(!S.days[k])return false;var d=R(k);if(d.tasks.length||d.pri.some(Boolean)||d.note||d.qd.some(Boolean)||d.ev.some(Boolean))return true;for(var h in d.sc)if(d.sc[h])return true;return false}
+function streak(h){var n=0,i=h.days.indexOf(key())>-1?0:1;while(h.days.indexOf(sh(key(),-i))>-1){n++;i++}return n}
+function find(a,i){return a.filter(function(x){return x.id===i})[0]}
+function tm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function ta(p,r){return '<textarea rows="'+(r||3)+'" data-a="f" data-p="'+p+'">'+esc(getP(p))+'</textarea>'}
+function lev(t){var s='';for(var i=0;i<3;i++)s+='<input type="text" class="ip" style="margin-top:6px" data-a="f" data-p="game.levers.'+i+'" value="'+esc(S.game.levers[i]||'')+'" placeholder="'+t.quest+' '+nf(i+1)+'">';return s}
+function dayView(t){
+  var k=S.sel,d=R(k),g=S.game,tot=0,dn=0,i,rtl=S.lang==='fa',l=S.lang;
+  d.pri.forEach(function(p,j){if(p){tot++;if(d.pd[j])dn++}});
+  d.tasks.forEach(function(x){tot++;if(x.d)dn++});
+  g.levers.forEach(function(q,j){if(q){tot++;if(d.qd[j])dn++}});
+  var pc=tot?Math.round(dn/tot*100):0;
+  var strip='<div class="strip">'+wk().map(function(x){var dd=pd(x);
+    return '<button class="dy'+(x===k?' on':'')+(x===key()?' td':'')+'" data-a="sel" data-k="'+x+'">'+dd.toLocaleDateString(loc(),{weekday:'short'})+'<b>'+dd.toLocaleDateString(loc(),{day:'numeric'})+'</b><i class="'+(has(x)?'h':'')+'"></i></button>'}).join('')+'</div>';
+  var hd='<div class="card"><div class="top"><button class="arr" data-a="mv" data-n="-1">'+(rtl?'›':'‹')+'</button><div class="m"><h1>'+pd(k).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})+'</h1><div class="sub">'+pd(k).toLocaleDateString(rtl?'en-US':'fa-IR-u-ca-persian',{day:'numeric',month:'short',year:'numeric'})+'</div>'+(k!==key()?'<button class="mini" data-a="td">'+t.today+'</button>':'')+'</div><button class="arr" data-a="mv" data-n="1">'+(rtl?'‹':'›')+'</button></div>'
+    +'<div class="bar"><i style="width:'+pc+'%"></i></div><div class="sub" style="margin-top:6px">'+nf(dn)+'/'+nf(tot)+' '+t.done+' · '+nf(pc)+'%</div>'
+    +(g.identity?'<div class="idn">'+t.iam+' '+esc(g.identity)+'</div>':'')+'</div>';
+  var qs='<div class="card"><div class="ct">'+t.quests+'</div>'+(g.levers.some(Boolean)?g.levers.map(function(q,j){return q?'<div class="row"><button class="chk'+(d.qd[j]?' on':'')+'" data-a="qd" data-i="'+j+'">'+(d.qd[j]?'✓':'')+'</button><span class="tx'+(d.qd[j]?' dn':'')+'">'+esc(q)+'</span></div>':''}).join(''):'<div class="empty" style="padding:8px 0">'+t.qEmpty+'</div>')+'</div>';
+  var ic='';
+  if(k===key()){var n=new Date(),m=n.getHours()*60+n.getMinutes(),c=-1;IQ.forEach(function(x,j){if(m>=x[0])c=j});var cc=c<0?0:c;
+    ic='<div class="card"><div class="ct">'+t.iq+' · '+nf(tm(IQ[cc][0]))+'</div><div class="iq">'+IQ[cc][rtl?1:2]+'</div><input type="text" class="ip" data-a="ia" data-i="'+cc+'" value="'+esc(d.ia[cc]||'')+'" placeholder="'+t.ans+'">'+(cc<5?'<div class="tm" style="margin-top:8px">'+t.nxt+' '+nf(tm(IQ[cc+1][0]))+'</div>':'')+'</div>'}
+  var pr='<div class="card"><div class="ct">'+t.pri+'</div>'+d.pri.map(function(p,j){return '<div class="row"><button class="chk'+(d.pd[j]?' on':'')+'" data-a="pd" data-i="'+j+'">'+(d.pd[j]?'✓':'')+'</button><input type="text" class="'+(d.pd[j]?'dn':'')+'" data-a="pri" data-i="'+j+'" value="'+esc(p)+'" placeholder="'+t.p+' '+nf(j+1)+'"></div>'}).join('')+'</div>';
+  var ck='<div class="card"><div class="ct">'+t.chk+'</div>'+(d.tasks.length?d.tasks.map(function(x){return '<div class="row"><button class="chk'+(x.d?' on':'')+'" data-a="tt" data-i="'+x.id+'">'+(x.d?'✓':'')+'</button><span class="tx'+(x.d?' dn':'')+'">'+esc(x.t)+'</span><button class="del" data-a="dt" data-i="'+x.id+'">×</button></div>'}).join(''):'<div class="empty">'+t.eT+'</div>')
+    +'<div class="add"><input type="text" id="inp" placeholder="'+t.addT+'"><button data-a="add">+</button></div></div>';
+  var sc='<div class="card"><div class="ct">'+t.sch+'</div>';
+  for(i=6;i<=22;i++)sc+='<div class="row"><span class="hr">'+nf(String(i).padStart(2,'0')+':00')+'</span><input type="text" data-a="sc" data-h="'+i+'" value="'+esc(d.sc[i]||'')+'"></div>';
+  sc+='</div>';
+  var wa='<div class="card"><div class="ct">'+t.wat+' · '+nf(d.water)+'/'+nf(8)+'</div><div class="water">';
+  for(i=1;i<=8;i++)wa+='<button class="cup'+(i<=d.water?' on':'')+'" data-a="cup" data-n="'+i+'"></button>';
+  wa+='</div></div>';
+  var mo='<div class="card"><div class="ct">'+t.moo+'</div><div class="mood">'+['😞','😕','😐','🙂','😄'].map(function(m){return '<button class="'+(d.mood===m?'on':'')+'" data-a="mood" data-m="'+m+'">'+m+'</button>'}).join('')+'</div></div>';
+  var ev='<div class="card"><div class="ct">'+t.ev+'</div>'+[t.ev0,t.ev1,t.ev2].map(function(x,j){return '<div class="q" style="margin-top:'+(j?10:0)+'px">'+x+'</div><textarea rows="2" data-a="ev" data-i="'+j+'">'+esc(d.ev[j]||'')+'</textarea>'}).join('')+'</div>';
+  var nt='<div class="card"><div class="ct">'+t.note+'</div><textarea data-a="note">'+esc(d.note)+'</textarea></div>';
+  return strip+hd+qs+ic+pr+ck+sc+wa+mo+ev+nt;
+}
+function habitView(t){
+  var w=wk(),v='<div class="card"><div class="ct">'+t.wk+'</div><div class="hg hd"><span></span>'+w.map(function(x){return '<span>'+pd(x).toLocaleDateString(loc(),{weekday:'narrow'})+'</span>'}).join('')+'</div>';
+  v+=S.habits.length?S.habits.map(function(h){return '<div class="hg"><div><div class="hn">'+esc(h.t)+' <button class="del" data-a="dh" data-i="'+h.id+'">×</button></div><div class="st">🔥 '+nf(streak(h))+' '+t.streak+'</div></div>'+w.map(function(x){var on=h.days.indexOf(x)>-1;return '<button class="cell'+(on?' on':'')+'" data-a="th" data-i="'+h.id+'" data-k="'+x+'">'+(on?'✓':'')+'</button>'}).join('')+'</div>'}).join(''):'<div class="empty">'+t.eH+'</div>';
+  return v+'<div class="add"><input type="text" id="inp" placeholder="'+t.addH+'"><button data-a="add">+</button></div></div>';
+}
+function goalView(t){
+  return (S.goals.length?S.goals.map(function(g){return '<div class="card g"><div class="p"><span class="tx">'+esc(g.t)+'</span><b>'+nf(g.p)+'%</b><button class="del" data-a="dg" data-i="'+g.id+'">×</button></div><div class="bar" style="margin-top:8px"><i style="width:'+g.p+'%;background:var(--btn)"></i></div><input type="range" min="0" max="100" step="5" value="'+g.p+'" data-a="pg" data-i="'+g.id+'"></div>'}).join(''):'<div class="card"><div class="empty">'+t.eG+'</div></div>')
+    +'<div class="card"><div class="add" style="margin:0"><input type="text" id="inp" placeholder="'+t.addG+'"><button data-a="add">+</button></div></div>';
+}
+function gameView(t){
+  var l=S.lang,v='<div class="card"><div class="ct">'+t.gTitle+'</div><div class="hint">'+t.gHint+'</div></div>';
+  G.forEach(function(x){
+    v+='<div class="card"><div class="ct">'+x.ic+' '+x[l]+'</div><div class="hint">'+x['q'+l]+'</div>'+(x.lv?lev(t):ta(x.p,x.p==='game.identity'?2:3));
+    if(x.pr){var pv=getP(x.pr);v+='<div style="display:flex;justify-content:space-between;margin-top:10px"><span class="st">'+t.prog+'</span><b class="pb">'+nf(pv)+'%</b></div><div class="bar" style="margin-top:6px"><i style="width:'+pv+'%;background:var(--btn)"></i></div><input type="range" min="0" max="100" step="5" value="'+pv+'" data-a="pp" data-p="'+x.pr+'">'}
+    v+='</div>'});
+  var w0=wk()[0];
+  v+='<div class="card"><div class="ct">'+t.wr+'</div><div class="hint">'+t.wrH+'</div>'+[t.wr0,t.wr1,t.wr2].map(function(x,j){return '<div class="q">'+x+'</div>'+ta('rs.wr'+w0+'_'+j,2)}).join('')+'</div>';
+  return v;
+}
+function resetView(t){
+  var l=S.lang===('fa')?2:3,ans=0;
+  Q.forEach(function(q){var p=q[4]||('rs.'+q[0]);if(p==='levers'?S.game.levers.some(Boolean):String(getP(p)).trim())ans++});
+  var v='<div class="card"><div class="ct">'+t.rsT+'</div><div class="hint">'+t.rsH+'</div><div class="bar" style="margin-top:6px"><i style="width:'+Math.round(ans/Q.length*100)+'%"></i></div><div class="st" style="margin-top:6px">'+nf(ans)+'/'+nf(Q.length)+' '+t.answered+'</div></div>';
+  function grp(g,title){var s='<div class="sg">'+title+'</div>';Q.filter(function(q){return q[1]===g}).forEach(function(q){s+='<div class="q">'+q[l]+'</div>'+(q[4]==='levers'?lev(t):ta(q[4]||('rs.'+q[0]),q[1]==='anti'?4:3))});return s}
+  v+='<details class="card" open><summary>'+t.p1+'</summary>'+grp('pain',t.gPain)+grp('anti',t.gAnti)+grp('vis',t.gVis)+'</details>';
+  v+='<details class="card"><summary>'+t.p2+'</summary><div class="hint" style="margin-top:8px">'+t.p2h+'</div>'+grp('day',t.gDay)+'</details>';
+  v+='<details class="card"><summary>'+t.p3+'</summary>'+grp('syn',t.gSyn)+'</details>';
+  return v;
+}
+function render(f){
+  var t=L[S.lang],h=document.documentElement;h.lang=S.lang;h.dir=S.lang==='fa'?'rtl':'ltr';
+  var body={day:dayView,habits:habitView,game:gameView,reset:resetView,goals:goalView}[S.tab](t);
+  document.getElementById('view').innerHTML='<div style="text-align:'+(S.lang==='fa'?'left':'right')+';margin-bottom:6px"><button class="mini" style="margin:0" data-a="lang">'+t.lang+'</button></div>'+body;
+  document.getElementById('nav').innerHTML=[['day','📅'],['habits','🔥'],['game','🎮'],['reset','🌅'],['goals','🎯']].map(function(x){return '<button class="'+(S.tab===x[0]?'on':'')+'" data-a="tab" data-k="'+x[0]+'"><span>'+x[1]+'</span>'+t[x[0]]+'</button>'}).join('');
+  if(f){var e=document.getElementById('inp');if(e)e.focus()}
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,i=b.dataset.i,k=S.sel,f=false;
+  if(a==='tab'){S.tab=b.dataset.k;window.scrollTo(0,0)}
+  else if(a==='lang')S.lang=S.lang==='fa'?'en':'fa';
+  else if(a==='sel')S.sel=b.dataset.k;
+  else if(a==='mv')S.sel=sh(S.sel,+b.dataset.n);
+  else if(a==='td')S.sel=key();
+  else if(a==='pd'){var d=D(k);d.pd[i]=d.pd[i]?0:1}
+  else if(a==='qd'){var dq=D(k);dq.qd[i]=dq.qd[i]?0:1}
+  else if(a==='tt'){var x=find(D(k).tasks,i);if(x)x.d=!x.d}
+  else if(a==='dt'){D(k).tasks=D(k).tasks.filter(function(x){return x.id!==i})}
+  else if(a==='cup'){var d2=D(k),n=+b.dataset.n;d2.water=d2.water===n?n-1:n}
+  else if(a==='mood'){var d3=D(k);d3.mood=d3.mood===b.dataset.m?'':b.dataset.m}
+  else if(a==='th'){var h=find(S.habits,i),kk=b.dataset.k;if(h){var j=h.days.indexOf(kk);if(j>-1)h.days.splice(j,1);else h.days.push(kk)}}
+  else if(a==='dh'){S.habits=S.habits.filter(function(x){return x.id!==i})}
+  else if(a==='dg'){S.goals=S.goals.filter(function(x){return x.id!==i})}
+  else if(a==='add'){var inp=document.getElementById('inp'),v=inp.value.trim();if(!v)return;f=true;
+    if(S.tab==='day')D(k).tasks.push({id:id(),t:v,d:false});
+    else if(S.tab==='goals')S.goals.push({id:id(),t:v,p:0});
+    else S.habits.push({id:id(),t:v,days:[]})}
+  else return;
+  save();render(f);
+});
+document.addEventListener('input',function(e){var el=e.target,a=el.dataset&&el.dataset.a;if(!a)return;
+  if(a==='pri')D(S.sel).pri[el.dataset.i]=el.value;
+  else if(a==='sc')D(S.sel).sc[el.dataset.h]=el.value;
+  else if(a==='note')D(S.sel).note=el.value;
+  else if(a==='ev')D(S.sel).ev[el.dataset.i]=el.value;
+  else if(a==='ia')D(S.sel).ia[el.dataset.i]=el.value;
+  else if(a==='f')setP(el.dataset.p,el.value);
+  else if(a==='pp'){setP(el.dataset.p,+el.value);var c=el.closest('.card');c.querySelector('.bar i').style.width=el.value+'%';c.querySelector('.pb').textContent=nf(el.value)+'%'}
+  else if(a==='pg'){var g=find(S.goals,el.dataset.i);if(g)g.p=+el.value;var c2=el.closest('.card');c2.querySelector('.bar i').style.width=el.value+'%';c2.querySelector('b').textContent=nf(el.value)+'%'}
+  else return;
+  save()});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='inp'){var b=document.querySelector('[data-a="add"]');if(b)b.click()}});
+load();theme();render();
+</script>
+</body>
+</html>
